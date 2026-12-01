@@ -10,15 +10,23 @@
 
 ## Read your data snapshots
 
-- **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:** It doesn’t directly match the M2 moment of misery documented in the repository. The M2 summary highlights hard-to-reach delivery actions, crashes and route loss, failed proof-of-delivery uploads, and delayed synchronization—not scheduling. So treat the 42% as a separate discovery question: Are coordinators avoiding scheduling because it’s difficult or irrelevant to their daily work, or because they only need it periodically?
-- **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:** The workflow data supports the coordinator’s friction, but it doesn’t confirm a specific manual workaround documented in M2. The M2 summary describes coordinators bypassing difficult or unreliable workflows, including hard-to-find compliance-related actions, but the journey-map responses for external tools and manual steps are still blank. (M2 synthesis, journey map)
+- **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:
+- ** It doesn’t directly match the M2 moment of misery documented in the repository. The M2 summary highlights hard-to-reach delivery actions, crashes and route loss, failed proof-of-delivery uploads, and delayed synchronization—not scheduling. So treat the 42% as a separate discovery question: Are coordinators avoiding scheduling because it’s difficult or irrelevant to their daily work, or because they only need it periodically?
+  
+- **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:**
+
+The workflow data supports the coordinator’s friction, but it doesn’t confirm a specific manual workaround documented in M2. The M2 summary describes coordinators bypassing difficult or unreliable workflows, including hard-to-find compliance-related actions, but the journey-map responses for external tools and manual steps are still blank. (M2 synthesis, journey map)
 
 The strongest match is Compliance Checks: completion falls from 71% after route assignment to 48%, and the task takes 14.6 minutes versus a 3-minute benchmark. That is consistent with the M2 finding that administrative tasks can be hard to find and navigation complexity encourages workarounds. The drop to 31% at shift handoff and 18% at daily reporting suggests later workflow steps are also difficult or costly.
 
 One clarification: 69% do not finish the whole workflow (100% open versus 31% complete shift handoff); the stage figures show a 23-point drop from route assignment to compliance checks. The time gaps in the table total about 29.8 minutes, close to the stated 31 minutes of daily wasted time.
 
 So the data makes it plausible that the coordinator avoids parts of the digital workflow—but it doesn’t establish why they drop off or which workaround they use. To confirm that, add the specific manual steps and tools from interviews or observation to the M2 journey map.
-- **Look at the CSAT heatmap. Which specific cell most directly maps to your persona’s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:** Most direct friction cell: Driver × Compliance — CSAT 2.8. While not literally proof of delivery, Compliance represents the same frontline burden: a low-trust, cumbersome administrative workflow that slows core delivery work and encourages workarounds.
+
+
+- **Look at the CSAT heatmap. Which specific cell most directly maps to your persona’s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:**
+
+Most direct friction cell: Driver × Compliance — CSAT 2.8. While not literally proof of delivery, Compliance represents the same frontline burden: a low-trust, cumbersome administrative workflow that slows core delivery work and encourages workarounds.
 A close second: Driver × Scheduling — 1.9. This is the lowest score in the heatmap and reinforces that the driver experience becomes burdensome outside essential route execution.
 The persona mapped here is a three-year delivery driver completing stops in difficult field conditions. Its M2 moment of misery—“Mark delivered” requiring three taps across three screens—is operationally reflected by weak CSAT for Compliance and Scheduling: essential work is competing with disliked administrative features.
 
