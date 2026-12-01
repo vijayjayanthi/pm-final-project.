@@ -1,12 +1,18 @@
-# Problem Hook & Value Proposition: [StreamLine / RouteLogic / your initiative]
+# Problem Hook & Value Proposition: RouteLogic
 
-> **Module 1 · ★ Deliverable 1.** Repo file `01-product-thinking/problem-hook.md` — part of your submission.
-> Do the lab in the **Module 1 · Exercise 2 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It becomes the **Problem, Value & Hypothesis** slide of your Module 6 final deck. (Your Module 1 · Exercise 1 discovery map lands in `strategic-map.md`.)
+Product Hook and Value Proposition
+**Product Hook**
+
+"Every stop, every driver, one source of truth."
+
+
+**Value Proposition**
+
+For fleet operators and last-mile delivery teams who need to coordinate drivers, dispatchers, and customers in real time, [Product] is a route management and delivery execution platform that connects dispatch decisions to the doorstep and turns every delivery into actionable operational data. Unlike generalist logistics suites that bury frontline users in features, it pairs best-in-class administrative reporting with a driver experience built around the few actions that matter most.
 
 ## 1. Chosen scenario
 
-**Path:** _StreamLine Spotlight (B2C) · RouteLogic Velocity (B2B) · my own initiative_
+**Path:**  RouteLogic Velocity (B2B) ·
 
 Closer to the domain we work on.
 ## 2. The strategic crisis
