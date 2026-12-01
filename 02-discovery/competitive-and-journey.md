@@ -29,3 +29,4 @@ Buried core actions (BUG-2079, Medium): Start Route and Mark Delivered sit 2-3 l
 Focus group (UXR-12): all seven drivers said the speed of core actions matters more than any new feature. This shows the preference is shared.
 Same pattern elsewhere (UXR-11): a six-year driver says the "start route" button used 30 times a day is now buried under features he has never touched, which suggests the friction affects the core workflow broadly.
 - **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** file:///Users/vijay.jayanthi1/Downloads/future-state-journey.html
+
