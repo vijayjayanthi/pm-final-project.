@@ -1,10 +1,11 @@
 # Problem Hook & Value Proposition: RouteLogic
 
 Product Hook and Value Proposition
+
+
 **Product Hook**
 
-"Every stop, every driver, one source of truth."
-
+A routing platform your drivers will actually use and a Relaible app with simpler tasks for drivers
 
 **Value Proposition**
 
