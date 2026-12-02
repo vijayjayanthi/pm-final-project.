@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One-Click Compliance Checklist: Prototype</title>
+<style>
+:root{--bg:#eef1f0;--surface:#fff;--ink:#17252a;--muted:#5d6b70;--line:#d6dcda;--accent:#0f6e56;--accent-ink:#fff;--tint:#e3f1ec;--warn:#a8650b;--warn-bg:#fbeed6;--bad:#b3382c;--bad-bg:#fbe5e2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1516;--surface:#1a2224;--ink:#e6ecea;--muted:#9aa9ab;--line:#2e3a3c;--accent:#5dcaa5;--accent-ink:#0b1f1a;--tint:#16302a;--warn:#f0b35a;--warn-bg:#3b2b12;--bad:#f09a90;--bad-bg:#401f1b}}
+:root[data-theme="dark"]{--bg:#0f1516;--surface:#1a2224;--ink:#e6ecea;--muted:#9aa9ab;--line:#2e3a3c;--accent:#5dcaa5;--accent-ink:#0b1f1a;--tint:#16302a;--warn:#f0b35a;--warn-bg:#3b2b12;--bad:#f09a90;--bad-bg:#401f1b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+#root{min-height:100%;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;background:var(--surface);display:flex;flex-direction:column;min-height:100%}
+header.bar{display:flex;align-items:center;gap:.6rem;padding:.9rem 1rem;border-bottom:1px solid var(--line);font-weight:600}
+header.bar button{min-height:48px;min-width:48px;border:0;background:none;color:var(--ink);font-size:1.3rem;cursor:pointer}
+h1{font-size:1.35rem;margin:0}
+main{flex:1;padding:1rem;display:flex;flex-direction:column;gap:.9rem}
+.card{border:1px solid var(--line);padding:.9rem 1rem}
+.card b{font-size:1.05rem}
+.meta{color:var(--muted);font-size:.9rem}
+.flow{list-style:none;margin:0;padding:0}
+.flow li{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.flow li:last-child{border:0}
+.flow .off{color:var(--muted);opacity:.55}
+.st{font-weight:600}.st.done{color:var(--accent)}
+.btn{min-height:56px;width:100%;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;font-size:1.05rem;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);min-height:48px}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font-size:.8rem;margin:.4rem 0 0;color:var(--muted);font-weight:600;letter-spacing:.03em}
+.row{border:1px solid var(--line);padding:.7rem .85rem;scroll-margin-top:70px}
+.row.need{border-color:var(--warn);background:var(--warn-bg)}
+.top{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:.25rem}
+.lbl{font-weight:600}
+.tag{font-size:.75rem;font-weight:600;padding:.1rem .55rem;border-radius:99px}
+.tag.pre{background:var(--tint);color:var(--accent)}
+.tag.ed{background:var(--warn-bg);color:var(--warn)}
+.tag.need{background:var(--warn);color:var(--surface)}
+.val{display:block;width:100%;min-height:48px;text-align:left;background:none;border:0;border-top:1px dashed var(--line);padding:.5rem 0 0;color:var(--ink);font:inherit;cursor:pointer}
+.val small{display:block;color:var(--muted);font-size:.8rem}
+.edit{display:flex;gap:.5rem;flex-wrap:wrap}
+.edit input{flex:1 1 100%;min-height:48px;font:inherit;padding:0 .7rem;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.edit button{flex:1;min-height:48px;font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.edit button.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.seg{display:flex;gap:.5rem}
+.seg button{flex:1;min-height:48px;font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"].p{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg button[aria-pressed="true"].f{background:var(--bad);color:var(--surface);border-color:var(--bad)}
+textarea{width:100%;margin-top:.5rem;min-height:72px;font:inherit;padding:.6rem;border:1px solid var(--bad);background:var(--surface);color:var(--ink)}
+.sim{display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.85rem;min-height:48px}
+.sim input{width:20px;height:20px}
+.banner{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad);padding:.7rem .85rem;display:flex;gap:.6rem;align-items:center;justify-content:space-between}
+.banner button{min-height:48px;padding:0 1rem;font:inherit;font-weight:600;border:1px solid var(--bad);background:var(--surface);color:var(--bad);cursor:pointer}
+footer.sticky{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:.5rem}
+.status{text-align:center;font-size:.9rem;color:var(--muted)}
+.status.ok{color:var(--accent);font-weight:600}
+.btn.blocked{background:var(--line);color:var(--muted)}
+.ok-ic{width:64px;height:64px;border-radius:32px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:1.5rem auto .5rem}
+.center{text-align:center}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;text-align:right}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const {useState}=React, e=React.createElement;
+const ROUTE={id:'R-2041',vehicle:'VAN-17',driver:'J. Lindqvist',stops:38};
+const PRE=[
+{id:'route',label:'Route ID',value:'R-2041',src:'Route record'},
+{id:'veh',label:'Vehicle ID',value:'VAN-17',src:'Route record'},
+{id:'lic',label:'Driver licence status',value:'Valid until 14 Aug 2027',src:'Driver record'},
+{id:'odo',label:'Odometer at start',value:'48,212 km',src:'Last logged reading'},
+{id:'man',label:'Manifest stop count',value:'38 stops',src:'Route record'},
+{id:'wt',label:'Load weight vs limit',value:'1,640 kg of 2,200 kg',src:'Manifest'}];
+const MAN=[{id:'walk',label:'Vehicle walkaround complete'},{id:'secure',label:'Load secured and balanced'}];
+const initVals=()=>Object.fromEntries(PRE.map(p=>[p.id,{v:p.value,orig:p.value,edited:false}]));
+const fmt=s=>s<60?s+' s':Math.floor(s/60)+' min '+(s%60)+' s';
+
+function App(){
+const [screen,setScreen]=useState('home');
+const [vals,setVals]=useState(initVals);
+const [man,setMan]=useState({walk:null,secure:null});
+const [notes,setNotes]=useState({});
+const [editing,setEditing]=useState(null);
+const [draft,setDraft]=useState('');
+const [start,setStart]=useState(0);
+const [busy,setBusy]=useState(false);
+const [failed,setFailed]=useState(false);
+const [simFail,setSimFail]=useState(false);
+const [result,setResult]=useState(null);
+const [done,setDone]=useState(false);
+
+const unres=[
+...PRE.filter(p=>!vals[p.id].v.trim()).map(p=>p.id),
+...MAN.filter(m=>man[m.id]===null||(man[m.id]==='fail'&&!(notes[m.id]||'').trim())).map(m=>m.id)];
+
+const begin=()=>{setVals(initVals());setMan({walk:null,secure:null});setNotes({});setEditing(null);setFailed(false);setBusy(false);setStart(Date.now());setScreen('check')};
+const resetAll=()=>{setDone(false);setResult(null);setScreen('home')};
+const submit=()=>{
+if(busy)return;
+if(unres.length){const el=document.getElementById('c-'+unres[0]);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});return}
+setBusy(true);setFailed(false);
+setTimeout(()=>{
+if(simFail){setBusy(false);setFailed(true);return}
+const now=Date.now();
+setResult({at:new Date(now),secs:Math.round((now-start)/1000),edited:PRE.filter(p=>vals[p.id].edited).length,fails:MAN.filter(m=>man[m.id]==='fail').length});
+setBusy(false);setDone(true);setScreen('done')},700)};
+
+if(screen==='home')return e('div',{className:'app'},
+e('header',{className:'bar'},e('h1',null,'Today’s routes')),
+e('main',null,
+e('div',{className:'card'},e('b',null,'Route '+ROUTE.id),e('div',{className:'meta'},ROUTE.vehicle+' · '+ROUTE.driver+' · '+ROUTE.stops+' stops')),
+e('div',{className:'card'},e('ul',{className:'flow'},
+e('li',null,e('span',null,'Compliance'),e('span',{className:'st'+(done?' done':'')},done?'Done ✓':'Not started')),
+e('li',{className:'off'},e('span',null,'Handoff'),e('span',null,'Not in this prototype')),
+e('li',{className:'off'},e('span',null,'Daily report'),e('span',null,'Not in this prototype')))),
+e('div',{style:{marginTop:'auto'}},
+e('button',{className:'btn',onClick:begin},done?'Run compliance again':'Start compliance checklist'))));
+
+if(screen==='done')return e('div',{className:'app'},
+e('main',{className:'center'},
+e('div',{className:'ok-ic','aria-hidden':'true'},'✓'),
+e('h1',null,'Compliance complete'),
+e('p',{className:'meta'},'Route '+ROUTE.id),
+e('div',{className:'card'},e('dl',null,
+e('dt',null,'Checks complete'),e('dd',null,'8 of 8'),
+e('dt',null,'Values edited'),e('dd',null,String(result.edited)),
+e('dt',null,'Checks failed'),e('dd',null,String(result.fails)),
+e('dt',null,'Submitted at'),e('dd',null,result.at.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})),
+e('dt',null,'Time taken'),e('dd',null,fmt(result.secs)))),
+e('div',{style:{marginTop:'auto'}},e('button',{className:'btn',onClick:resetAll},'Back to dispatch'))));
+
+const save=id=>{const t=draft.trim();setVals({...vals,[id]:{...vals[id],v:t,edited:t!==vals[id].orig}});setEditing(null)};
+
+return e('div',{className:'app'},
+e('header',{className:'bar'},e('button',{'aria-label':'Back to dispatch',onClick:()=>setScreen('home')},'←'),e('span',null,'Compliance · '+ROUTE.id)),
+e('main',null,
+e('label',{className:'sim'},e('input',{type:'checkbox',checked:simFail,onChange:ev=>setSimFail(ev.target.checked)}),'Test: simulate a submit failure'),
+e('h2',null,'PRE-FILLED, REVIEW'),
+PRE.map(p=>{const v=vals[p.id];const empty=!v.v.trim();
+return e('div',{key:p.id,id:'c-'+p.id,className:'row'+(empty?' need':'')},
+e('div',{className:'top'},e('span',{className:'lbl'},p.label),e('span',{className:'tag '+(empty?'need':v.edited?'ed':'pre')},empty?'Needs input':v.edited?'Edited':'Pre-filled')),
+editing===p.id
+?e('div',{className:'edit'},e('input',{value:draft,autoFocus:true,'aria-label':p.label,onChange:ev=>setDraft(ev.target.value)}),e('button',{onClick:()=>setEditing(null)},'Cancel'),e('button',{className:'go',onClick:()=>save(p.id)},'Save'))
+:e('button',{className:'val',onClick:()=>{setEditing(p.id);setDraft(v.v)}},e('span',null,v.v||'Tap to enter a value'),e('small',null,v.edited?'Was: '+v.orig+' · tap to edit':'Source: '+p.src+' · tap to edit')))}),
+e('h2',null,'NEEDS YOUR INPUT'),
+MAN.map(m=>{const s=man[m.id];
+return e('div',{key:m.id,id:'c-'+m.id,className:'row'+(unres.includes(m.id)?' need':'')},
+e('div',{className:'top'},e('span',{className:'lbl'},m.label)),
+e('div',{className:'seg'},
+e('button',{className:'p','aria-pressed':String(s==='pass'),onClick:()=>setMan({...man,[m.id]:'pass'})},'Pass'),
+e('button',{className:'f','aria-pressed':String(s==='fail'),onClick:()=>setMan({...man,[m.id]:'fail'})},'Fail')),
+s==='fail'&&e('textarea',{placeholder:'Note required: what failed?','aria-label':'Failure note for '+m.label,value:notes[m.id]||'',onChange:ev=>setNotes({...notes,[m.id]:ev.target.value})}))}),
+failed&&e('div',{className:'banner',role:'alert'},e('span',null,'Not submitted. Your entries are saved on this screen.'),e('button',{onClick:submit},'Try again'))),
+e('footer',{className:'sticky'},
+e('div',{className:'status'+(unres.length?'':' ok'),'aria-live':'polite'},unres.length?unres.length+(unres.length===1?' check needs input':' checks need input'):'Ready to submit'),
+e('button',{className:'btn'+(unres.length||busy?' blocked':''),'aria-disabled':String(!!unres.length||busy),onClick:submit},busy?'Submitting…':'Submit checklist')));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(e(App));
+</script>
+</body>
+</html>
