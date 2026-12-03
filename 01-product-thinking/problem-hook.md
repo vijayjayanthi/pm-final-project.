@@ -19,7 +19,7 @@ _The specific point where the product fails the user, forcing a manual workaroun
 
 ## 4. Problem hook
 
-A reliable arouting platformnd app that   drivers will actually use.
+- A reliable routing platform and easy to use dispatch app that drivers and frontline coordinators/dispatchers will actually use.
 
 
 ## 5. Value proposition
