@@ -6,19 +6,21 @@
 - **Friction, the main barrier (moment of misery) stopping them from succeeding:** Marking a stop delivered takes three taps across three screens, in the rain, at a doorstep, with a package in hand, so he now texts his dispatcher instead (UXR-01, BUG-2055).
 - **External tools, the outside platforms or tools the user is forced to use:**
   - A WhatsApp group as "the real system." When a dispatcher reassigns a route, the driver doesn't see it for 10-15 minutes, so the dispatcher uses WhatsApp to reach drivers directly (UXR-02, BUG-2044). It skips the app's slow sync and is the only documented way dispatch time is cut.
-- Acting on texts instead of the board. Drivers text the dispatcher that a stop is done (UXR-01), and the dispatcher board lags 20-60 minutes behind reality (UXR-09, BUG-2072). The dispatcher has to treat the text as the working record.
-- **The process, the 3 to 5 manual steps the user takes to get the job done:** Text the dispatcher that the stop is done (UXR-01). The channel is described only as texting.
+  - Acting on texts instead of the board. Drivers text the dispatcher that a stop is done (UXR-01), and the dispatcher board lags 20-60 minutes behind reality (UXR-09, BUG-2072). The dispatcher has to treat the text as the working record.
+  
+**The process, the 3 to 5 manual steps the user takes to get the job done:** 
 
-The dispatcher reads the message and either updates the record manually or relies on the text as the working record.
+ - Text the dispatcher that the stop is done (UXR-01). The channel is described only as texting.
+ - The dispatcher reads the message and either updates the record manually or relies on the text as the working record.
+ - The driver moves to the next stop, leaving the app's status for that stop unchanged.
 
-The driver moves to the next stop, leaving the app's status for that stop unchanged.
  **Core frustration, the exact moment the process feels most “broken”:** 
--Dispatchers can't rely on the app as the source of truth, in either direction. What they do in it doesn't reach drivers in time, and what drivers do doesn't reach their board in time.
+ - Dispatchers can't rely on the app as the source of truth, in either direction. What they do in it doesn't reach drivers in time, and what drivers do doesn't reach their board in time.
 
-**The moment it feels most broken **
+** The moment it feels most broken **
 - Right after reassigning a route, when the dispatcher has no way to know the driver has seen the change.
 
-In his words: "I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way. We keep a WhatsApp group as the real system." (UXR-02, fleet dispatcher) 
+    In his words: "I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way. We keep a WhatsApp group as the real system." (UXR-02, fleet dispatcher) 
 
 **Three conditions combine at that moment:**
 
