@@ -8,10 +8,11 @@
 - To confirm each delivery quickly and move to the next stop without fighting the app.
   
  **Friction / moment of misery , the specific pain blocking their goal:** 
-- Marking a stop delivered takes three taps across three screens, in the rain, at a doorstep, with a package in hand, so he now texts his dispatcher instead (UXR-01, BUG-2055).
+- The frontline coordinator takes about 14 mins to dispatch a route and needs to navigate multiple screens and work around the systems to get the truck going. Compliance is missed and efficiency is lost.
   
  **Current workaround , the external tool or manual process they rely on (M2):**
-- Arrive at the stop with a package in one hand, often in poor weather (UXR-01). Skip the in-app flow. Marking a stop delivered takes three taps across three screens, with no single-tap completion (BUG-2055). Text the dispatcher that the stop is done (UXR-01). The channel is described only as texting.
+- A WhatsApp group as "the real system." When a dispatcher reassigns a route, the driver doesn't see it for 10-15 minutes, so the dispatcher uses WhatsApp to reach drivers directly (UXR-02, BUG-2044). It skips the app's slow sync and is the only documented way dispatch time is cut.
+- Acting on texts instead of the board. Drivers text the dispatcher that a stop is done (UXR-01), and the dispatcher board lags 20-60 minutes behind reality (UXR-09, BUG-2072). The dispatcher has to treat the text as the working record.Arrive at the stop with a package in one hand, often in poor weather (UXR-01). Skip the in-app flow. Marking a stop delivered takes three taps across three screens, with no single-tap completion (BUG-2055). Text the dispatcher that the stop is done (UXR-01). The channel is described only as texting.
   
  **Problem Hook , your one-sentence framing of the business crisis (M1):**
 - A reliable routing platform and app that drivers will actually use.
